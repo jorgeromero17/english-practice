@@ -19,7 +19,8 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
-  .wrap{max-width:660px;margin:0 auto;padding:28px 18px 60px}
+  .wrap{max-width:660px;margin:0 auto;padding:28px 18px 0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  #app{flex:1 0 auto}
   h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
   .sub{color:var(--muted);margin:0 0 24px;font-size:.95rem}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
@@ -79,7 +80,7 @@
   .progress-box h3{font-size:1rem;margin:0 0 8px}
   .progress-box div{margin:4px 0}
   .reset{margin-top:14px;font-size:.82rem;color:var(--muted)}
-  .site-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted)}
+  .site-footer{margin-top:36px;padding:16px 0 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted)}
   .site-footer a{color:var(--accent);font-weight:600;text-decoration:none}
   .site-footer a:hover{text-decoration:underline}
   .reset .link{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:underline}
@@ -95,7 +96,7 @@
   <p class="sub">Cuestionarios de repaso del curso de inglés en EduCourse.</p>
   <div id="app"></div>
   <footer class="site-footer">
-    Hecho por <a href="https://jeromero.dev" target="_blank" rel="noopener">Jorge Romero · jeromero.dev</a>
+    <a href="https://jeromero.dev" target="_blank" rel="noopener">jeromero.dev</a>
   </footer>
 </div>
 
