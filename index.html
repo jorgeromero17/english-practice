@@ -286,9 +286,6 @@ const BANK = [
   {week:2, day:'Wednesday', cat:'routine', type:'mc', q:'¿Cuál es correcta?', opts:['I will listen to music.','I will listen music.','I will listen at music.','I will to listen music.'], a:'I will listen to music.', why:'Will + verbo base + "to" antes de lo que escuchas.'},
   {week:2, day:'Wednesday', cat:'routine', type:'mc', q:'¿Cuál es el singular de "teeth"?', opts:['tooth','teeth','tooths','teeths'], a:'tooth', why:'tooth (un diente) → teeth (dientes).'},
   {week:2, day:'Wednesday', cat:'routine', type:'mc', q:'Completa', big:'<span class="blank"></span> will you take a shower? — At 7:00.', sentence:true, opts:['When','Where','Who','Why'], a:'When', why:'La respuesta es una hora → When.'},
-  {week:2, day:'Wednesday', cat:'routine', type:'text', q:'Pásala a NEGATIVO', big:'I will listen to music.', sentence:true, a:['I will not listen to music'], why:"I will not (won't) listen to music."},
-  {week:2, day:'Wednesday', cat:'routine', type:'text', q:'Pásala a PREGUNTA', big:'He will get dressed.', sentence:true, a:['Will he get dressed'], why:'Will he get dressed?'},
-  {week:2, day:'Wednesday', cat:'routine', type:'text', q:'Pásala a AFIRMATIVO', big:"They won't take a nap.", sentence:true, a:['They will take a nap'], why:"They will (They'll) take a nap."},
   {week:2, day:'Wednesday', cat:'routine', type:'text', q:'Ordena la pregunta', big:'what time / you / wake up / will', sentence:true, a:['What time will you wake up'], why:'Wh- + will + sujeto + verbo: What time will you wake up?'},
   {week:2, day:'Wednesday', cat:'routine', type:'text', q:'Traduce al inglés', big:'Ella no tomará una siesta hoy.', sentence:true, a:['She will not take a nap today','Today she will not take a nap'], why:"She won't take a nap today."},
   {week:2, day:'Wednesday', cat:'routine', type:'text', q:'Traduce al inglés', big:'¿Desayunarás con nosotros?', sentence:true, a:['Will you have breakfast with us'], why:'Will you have breakfast with us?'},
@@ -356,8 +353,6 @@ const BANK = [
   {week:3, day:'Monday', cat:'weather', type:'mc', q:'¿Cómo preguntas por el clima?', opts:["What's the weather like?",'How is the weather like?','What weather is?','How the weather is?'], a:"What's the weather like?", why:"What's the weather like? = ¿Cómo está el clima?"},
   {week:3, day:'Monday', cat:'weather', type:'mc', q:'¿Cuál es correcta?', opts:['I will travel in summer.','I will travel in Summer.','I will travel on summer.','I will travel at summer.'], a:'I will travel in summer.', why:'Estaciones: con "in" y en minúscula.'},
   {week:3, day:'Monday', cat:'weather', type:'text', q:'Traduce al inglés', big:'Mañana estará nublado.', sentence:true, a:['It will be cloudy tomorrow','Tomorrow it will be cloudy'], why:"It will (It'll) be cloudy tomorrow."},
-  {week:3, day:'Monday', cat:'weather', type:'text', q:'Pásala a PREGUNTA', big:'It will be windy on Saturday.', sentence:true, a:['Will it be windy on Saturday'], why:'Will it be windy on Saturday?'},
-  {week:3, day:'Monday', cat:'weather', type:'text', q:'Pásala a NEGATIVO', big:'It will be stormy tonight.', sentence:true, a:['It will not be stormy tonight'], why:"It will not (won't) be stormy tonight."},
 
   // ---------- WEEK 3 · MONDAY · PREPOSITIONS OF PLACE ----------
   {week:3, day:'Monday', cat:'pplace', type:'mc', q:'Completa con in / on / at', big:'The book will be <span class="blank"></span> the table.', sentence:true, opts:['on','in','at'], a:'on', why:'Sobre una superficie → on.'},
@@ -499,8 +494,6 @@ const BANK = [
   {week:3, day:'Thursday', cat:'seelook', type:'mc', q:'¿Qué significa "Watch out!"?', opts:['¡Cuidado!','¡Mira afuera!','¡Sal a ver!','¡Nos vemos!'], a:'¡Cuidado!', why:'Watch out! = ¡Cuidado!'},
   {week:3, day:'Thursday', cat:'seelook', type:'text', q:'Traduce al inglés', big:'Veremos una película el sábado.', sentence:true, a:['We will watch a movie on Saturday','We will see a movie on Saturday','On Saturday we will watch a movie'], why:"We'll watch a movie on Saturday (en el cine también se acepta see)."},
   {week:3, day:'Thursday', cat:'seelook', type:'text', q:'Traduce al inglés', big:'Mira esta foto.', sentence:true, a:['Look at this picture','Look at this photo'], why:'Look at this picture / photo.'},
-  {week:3, day:'Thursday', cat:'seelook', type:'text', q:'Pásala a NEGATIVO', big:'She will watch TV tonight.', sentence:true, a:['She will not watch TV tonight'], why:"She will not (won't) watch TV tonight."},
-  {week:3, day:'Thursday', cat:'seelook', type:'text', q:'Pásala a PREGUNTA', big:'They will see the Statue of Liberty.', sentence:true, a:['Will they see the Statue of Liberty'], why:'Will they see the Statue of Liberty?'},
 
   // ---------- WEEK 3 · THURSDAY · SAY / TELL ----------
   {week:3, day:'Thursday', cat:'saytell', type:'mc', q:'Completa con say o tell', big:'I will <span class="blank"></span> you a secret.', sentence:true, opts:['tell','say'], a:'tell', why:'Va la persona justo después (you) → tell.'},
@@ -523,8 +516,6 @@ const BANK = [
   {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Traduce al inglés', big:'Te diré un secreto.', sentence:true, a:['I will tell you a secret'], why:"I'll tell you a secret."},
   {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Traduce al inglés', big:'Ella dirá hola.', sentence:true, a:['She will say hello','She will say hi'], why:"She'll say hello."},
   {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Traduce al inglés', big:'Dime la verdad.', sentence:true, a:['Tell me the truth'], why:'Tell me the truth.'},
-  {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Pásala a PREGUNTA', big:'You will tell your boss.', sentence:true, a:['Will you tell your boss'], why:'Will you tell your boss?'},
-  {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Pásala a NEGATIVO', big:'He will say goodbye.', sentence:true, a:['He will not say goodbye'], why:"He will not (won't) say goodbye."},
 ];
 
 // ---------- Deletreo ----------
