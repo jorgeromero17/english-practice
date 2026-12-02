@@ -111,6 +111,8 @@ const WEEKS = [
     cats:{ days:'Días', months:'Meses', pron:'Pronombres', will:'Will', wh:'Wh- questions', routine:'Daily routine', art:'A / An / The', trans:'Transition words' } },
   { id:3, title:'Semana 3', desc:'Estaciones y clima, preposiciones (in, on, at), frutas, vegetales, transition words, see / look / watch y say / tell',
     cats:{ weather:'Seasons & weather', pplace:'Prepositions of place', ptime:'Prepositions of time', fruits:'Fruits', veggies:'Vegetables', trans3:'Transition words', seelook:'See / Look / Watch', saytell:'Say / Tell' } },
+  { id:4, title:'Semana 4', desc:'Verbo to be (am, is, are), futuro con going to y Wh- questions con going to',
+    cats:{ tobe:'Verb to be', goingto:'Going to', whgoing:'Wh- questions con going to' } },
 ];
 
 // =====================================================================
@@ -523,6 +525,78 @@ const BANK = [
   {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Traduce al inglés', big:'Te diré un secreto.', sentence:true, a:['I will tell you a secret'], why:"I'll tell you a secret."},
   {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Traduce al inglés', big:'Ella dirá hola.', sentence:true, a:['She will say hello','She will say hi'], why:"She'll say hello."},
   {week:3, day:'Thursday', cat:'saytell', type:'text', q:'Traduce al inglés', big:'Dime la verdad.', sentence:true, a:['Tell me the truth'], why:'Tell me the truth.'},
+  // ---------- WEEK 4 · TUESDAY · VERB TO BE ----------
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'I <span class="blank"></span> a developer.', sentence:true, opts:['am','is','are'], a:'am', why:'I → am.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'She <span class="blank"></span> at home.', sentence:true, opts:['is','am','are'], a:'is', why:'He / she / it → is.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'They <span class="blank"></span> from El Salvador.', sentence:true, opts:['are','is','am'], a:'are', why:'You / we / they → are.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'We <span class="blank"></span> happy today.', sentence:true, opts:['are','is','am'], a:'are', why:'We → are.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'It <span class="blank"></span> sunny.', sentence:true, opts:['is','are','am'], a:'is', why:'It → is. Para el clima se usa it.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'You <span class="blank"></span> my best friend.', sentence:true, opts:['are','is','am'], a:'are', why:'You → are (singular o plural).'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'My brother <span class="blank"></span> a teacher.', sentence:true, opts:['is','are','am'], a:'is', why:'My brother = he → is.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'Maria and I <span class="blank"></span> students.', sentence:true, opts:['are','am','is'], a:'are', why:'Maria and I = we → are.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa con am, is o are', big:'My parents <span class="blank"></span> at work.', sentence:true, opts:['are','is','am'], a:'are', why:'My parents = they → are.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'¿Cuál es la contracción correcta?', opts:["I'm not","I amn't","I'mn't","I not"], a:"I'm not", why:'No existe "I amn\'t": la negación es I\'m not.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'¿Cuál es la contracción de "he is not"?', opts:["he isn't","he aren't","he amn't","he not"], a:"he isn't", why:"He is not = he isn't (o he's not)."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'¿Cuál es la contracción de "they are"?', opts:["they're","their","there","they's"], a:"they're", why:"They are = they're. Their = su; there = allí."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'¿Cuál es correcta?', opts:['I am 30 years old.','I have 30 years old.','I have 30 years.','I is 30 years old.'], a:'I am 30 years old.', why:'La edad va con to be: I am 30 years old.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'¿Cuál es correcta?', opts:['I am hungry.','I have hungry.','I hungry.','I is hungry.'], a:'I am hungry.', why:'Tener hambre = to be hungry.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> you tired?', sentence:true, opts:['Are','Is','Am','Do'], a:'Are', why:'Pregunta: Are + you + …?'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> she a doctor?', sentence:true, opts:['Is','Are','Am','Does'], a:'Is', why:'Pregunta: Is + she + …?'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Respuesta corta', big:'Are you ready? — Yes, <span class="blank"></span>.', sentence:true, opts:['I am',"I'm",'you are','I is'], a:'I am', why:"Yes, I am. En la respuesta corta afirmativa no se contrae (Yes, I'm ✘)."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Respuesta corta', big:'Is he from Mexico? — No, <span class="blank"></span>.', sentence:true, opts:["he isn't","he aren't","he not","isn't he"], a:"he isn't", why:"No, he isn't."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'mc', q:'Respuesta corta', big:'Are they at the park? — Yes, <span class="blank"></span>.', sentence:true, opts:['they are','they is',"they're",'are they'], a:'they are', why:'Yes, they are.'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'text', q:'Pásala a NEGATIVO', big:'She is my sister.', sentence:true, a:['She is not my sister'], why:"She is not (isn't) my sister."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'text', q:'Pásala a PREGUNTA', big:'They are from El Salvador.', sentence:true, a:['Are they from El Salvador'], why:'Are they from El Salvador?'},
+  {week:4, day:'Tuesday', cat:'tobe', type:'text', q:'Pásala a NEGATIVO', big:'I am tired.', sentence:true, a:['I am not tired'], why:"I am not (I'm not) tired."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'text', q:'Traduce al inglés', big:'Estoy cansado.', sentence:true, a:['I am tired'], why:"I am (I'm) tired."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'text', q:'Traduce al inglés', big:'Ella tiene 25 años.', sentence:true, a:['She is 25 years old','She is 25','She is twenty five years old','She is twenty five'], why:"She is (She's) 25 years old. La edad va con to be."},
+  {week:4, day:'Tuesday', cat:'tobe', type:'text', q:'Traduce al inglés', big:'Somos de El Salvador.', sentence:true, a:['We are from El Salvador'], why:"We are (We're) from El Salvador."},
+
+  // ---------- WEEK 4 · TUESDAY · GOING TO ----------
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'Completa con am, is o are', big:'I <span class="blank"></span> going to study tonight.', sentence:true, opts:['am','is','are','—'], a:'am', why:'I am going to…'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'Completa con am, is o are', big:'She <span class="blank"></span> going to cook dinner.', sentence:true, opts:['is','are','am','—'], a:'is', why:'She is going to…'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'Completa con am, is o are', big:'We <span class="blank"></span> going to travel in December.', sentence:true, opts:['are','is','am','—'], a:'are', why:'We are going to…'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'Completa', big:'They are going to <span class="blank"></span> a movie.', sentence:true, opts:['watch','watches','watching','to watch'], a:'watch', why:'Después de going to, el verbo va en forma base.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Cuál es correcta?', opts:['I am going to visit my family.','I going to visit my family.','I am going visit my family.','I am going to visits my family.'], a:'I am going to visit my family.', why:'Sujeto + be + going to + verbo base. Ninguna parte se puede quitar.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Cuál es correcta?', opts:["He isn't going to work tomorrow.","He doesn't going to work tomorrow.","He not going to work tomorrow.","He isn't going work tomorrow."], a:"He isn't going to work tomorrow.", why:'Negativo: be + not + going to + verbo.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Cuál es correcta?', opts:['Are you going to come?','You are going to come?','Do you going to come?','Are you going come?'], a:'Are you going to come?', why:'Pregunta: be va antes del sujeto.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'Respuesta corta', big:'Are you going to study? — Yes, <span class="blank"></span>.', sentence:true, opts:['I am','I going','I will',"I'm"], a:'I am', why:'La respuesta corta repite be: Yes, I am.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'Respuesta corta', big:'Is she going to travel? — No, <span class="blank"></span>.', sentence:true, opts:["she isn't","she won't","she doesn't","she not going"], a:"she isn't", why:"No, she isn't."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Will o going to?', big:'I have the tickets. I <span class="blank"></span> travel to New York next week.', sentence:true, opts:['am going to','will'], a:'am going to', why:'Plan ya decidido (ya tienes los boletos) → going to.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Will o going to?', big:'The phone is ringing. I <span class="blank"></span> answer it.', sentence:true, opts:['will','am going to'], a:'will', why:'Decisión en el momento → will.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Will o going to?', big:'Look at those clouds! It <span class="blank"></span> rain.', sentence:true, opts:['is going to','will'], a:'is going to', why:'Predicción con evidencia (ves las nubes) → going to.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Para qué se usa going to?', opts:['Acciones y planes futuros','Acciones en pasado','Rutinas diarias','Órdenes'], a:'Acciones y planes futuros', why:'Going to: future actions y future plans.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'mc', q:'¿Qué significa "gonna"?', opts:['going to (informal)','gone','go now','will not'], a:'going to (informal)', why:'Gonna = going to en inglés hablado. En el examen escribe going to.'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Pásala a NEGATIVO', big:'I am going to work on Saturday.', sentence:true, a:['I am not going to work on Saturday'], why:"I am not (I'm not) going to work on Saturday."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Pásala a PREGUNTA', big:'She is going to cook tonight.', sentence:true, a:['Is she going to cook tonight'], why:'Is she going to cook tonight?'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Pásala a AFIRMATIVO', big:"They aren't going to watch TV.", sentence:true, a:['They are going to watch TV'], why:"They are (They're) going to watch TV."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Pásala a PREGUNTA', big:'You are going to visit the Grand Canyon.', sentence:true, a:['Are you going to visit the Grand Canyon'], why:'Are you going to visit the Grand Canyon?'},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Pásala a NEGATIVO', big:'He is going to sell his car.', sentence:true, a:['He is not going to sell his car'], why:"He is not (isn't) going to sell his car."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Cámbiala de will a going to', big:'I will travel in December.', sentence:true, a:['I am going to travel in December'], why:"I am (I'm) going to travel in December."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Cámbiala de will a going to', big:"She won't cook tonight.", sentence:true, a:['She is not going to cook tonight'], why:"She is not (isn't) going to cook tonight."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Ordena la oración', big:'going to / we / visit / are / New York', sentence:true, a:['We are going to visit New York'], why:"We are (We're) going to visit New York."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Traduce al inglés', big:'Voy a estudiar esta noche.', sentence:true, a:['I am going to study tonight','Tonight I am going to study'], why:"I'm going to study tonight."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Traduce al inglés', big:'Ellos no van a viajar el lunes.', sentence:true, a:['They are not going to travel on Monday'], why:"They are not (aren't) going to travel on Monday."},
+  {week:4, day:'Tuesday', cat:'goingto', type:'text', q:'Traduce al inglés', big:'¿Vas a tomar un taxi?', sentence:true, a:['Are you going to take a taxi'], why:'Are you going to take a taxi?'},
+
+  // ---------- WEEK 4 · TUESDAY · WH- QUESTIONS WITH GOING TO ----------
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> are you going to travel? — In December.', sentence:true, opts:['When','Where','What','Who'], a:'When', why:'La respuesta es tiempo → When.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> is she going to live? — In Canada.', sentence:true, opts:['Where','When','Why','How'], a:'Where', why:'La respuesta es un lugar → Where.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> are they going to do on Saturday? — Visit their family.', sentence:true, opts:['What','Where','Who','Which'], a:'What', why:'Pregunta por la acción → What.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> are we going to get there? — By taxi.', sentence:true, opts:['How','What','Where','Why'], a:'How', why:'La manera → How. Se responde con by taxi, by bus, on foot.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Completa la pregunta', big:'<span class="blank"></span> is he going to sell his car? — Because he needs money.', sentence:true, opts:['Why','How','When','What'], a:'Why', why:'Respuesta con because → Why.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'¿Cuál es correcta?', opts:['Where are you going to travel?','Where you are going to travel?','Where are you going travel?','Where you going to travel?'], a:'Where are you going to travel?', why:'Wh- + be + sujeto + going to + verbo.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'¿Cuál es correcta?', opts:['What is she going to do?','What she is going to do?','What is she going do?','What does she going to do?'], a:'What is she going to do?', why:'Wh- + be + sujeto + going to + verbo.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Elige la mejor respuesta', big:'What are you going to do tomorrow?', sentence:true, opts:['I am going to visit my grandmother.','Yes, I am.','You are going to visit your grandmother.','I visit my grandmother yesterday.'], a:'I am going to visit my grandmother.', why:'Respondes con la información y cambias you → I.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Elige la mejor respuesta', big:'Where is she going to work?', sentence:true, opts:['She is going to work at a bank.','Yes, she is.','She going to work at a bank.','She is going to work on a bank.'], a:'She is going to work at a bank.', why:'Lugar específico → at. No se responde con yes / no.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Elige la mejor respuesta', big:'When are they going to arrive?', sentence:true, opts:['They are going to arrive on Friday.','They are going to arrive in Friday.','Yes, they are.','They arrive on Friday going to.'], a:'They are going to arrive on Friday.', why:'Días → on Friday.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'mc', q:'Elige la mejor respuesta', big:'What time are you going to wake up?', sentence:true, opts:['At 6 am.','On 6 am.','In 6 am.','Yes, at 6 am.'], a:'At 6 am.', why:'Hora exacta → at.'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'text', q:'Ordena la pregunta', big:'going to / what / you / do / are / on Saturday', sentence:true, a:['What are you going to do on Saturday'], why:'What are you going to do on Saturday?'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'text', q:'Ordena la pregunta', big:'live / is / where / going to / he', sentence:true, a:['Where is he going to live'], why:'Where is he going to live?'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'text', q:'Traduce al inglés', big:'¿Cuándo vas a viajar?', sentence:true, a:['When are you going to travel'], why:'When are you going to travel?'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'text', q:'Traduce al inglés', big:'¿Qué vas a hacer el sábado?', sentence:true, a:['What are you going to do on Saturday'], why:'What are you going to do on Saturday?'},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'text', q:'Responde con oración completa (usa: visit my family)', big:'What are you going to do this weekend?', sentence:true, a:['I am going to visit my family this weekend','I am going to visit my family','This weekend I am going to visit my family'], why:"I'm going to visit my family (this weekend). You → I."},
+  {week:4, day:'Tuesday', cat:'whgoing', type:'text', q:'Responde con oración completa (usa: in Canada)', big:'Where is she going to live?', sentence:true, a:['She is going to live in Canada'], why:"She's going to live in Canada."},
 ];
 
 // ---------- Deletreo ----------
@@ -551,6 +625,8 @@ function norm(s, it){
   s = s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘]/g,"'");
   if(it.pron) return s.replace(/[\/ː:\s.\-'"]/g,'');
   s = s.replace(/\bwon't\b/g,'will not').replace(/\bwont\b/g,'will not')
+       .replace(/\bi'm\b/g,'i am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(he|she|it|what|where|who|that)'s\b/g,'$1 is')
+       .replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not')
        .replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will');
   s = s.replace(/[-–—]/g,' ').replace(/[?.!,¿¡"]/g,' ');
   if(it.noAnd) s = s.replace(/\band\b/g,' ');
@@ -561,7 +637,7 @@ function correctText(it){
   if(it.type==='listen') return it.word.toLowerCase();
   let a = it.a[0];
   if(it.cat==='num') return a.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety) (one|two|three|four|five|six|seven|eight|nine)\b/g,'$1-$2');
-  if(it.cat==='will'||(it.cat==='wh'&&it.sentence)) a += /^(will|when|where|what|who|why|how|which|whose)\b/i.test(a)?'?':'.';
+  if(['will','goingto','tobe','whgoing'].includes(it.cat)||(it.cat==='wh'&&it.sentence)) a += /^(will|am|is|are|when|where|what|who|why|how|which|whose)\b/i.test(a)?'?':'.';
   return a;
 }
 const plain = s => String(s).replace(/<span class="blank"><\/span>/g,'___').replace(/<[^>]+>/g,'');
