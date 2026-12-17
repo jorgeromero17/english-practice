@@ -1,6 +1,9 @@
-<button type="button" id="theme-toggle" class="btn" data-variant="ghost" data-size="icon" aria-label="Cambiar tema claro/oscuro">
-  <span class="dark:hidden" aria-hidden="true">🌙</span>
-  <span class="hidden dark:inline" aria-hidden="true">☀️</span>
+---
+import Icon from './Icon.astro';
+---
+<button type="button" id="theme-toggle" class="btn" data-variant="ghost" data-size="icon" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+  <Icon name="dark_mode" class="dark:hidden" />
+  <Icon name="light_mode" class="hidden dark:inline-block" />
 </button>
 
 <script>

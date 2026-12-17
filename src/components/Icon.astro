@@ -1,0 +1,6 @@
+---
+import type { IconName } from '../lib/icons';
+interface Props { name: IconName; fill?: boolean; class?: string }
+const { name, fill, class: cls = '' } = Astro.props;
+---
+<span class={`icon ${cls}`} data-fill={fill || undefined} aria-hidden="true">{name}</span>

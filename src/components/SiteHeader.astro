@@ -1,10 +1,19 @@
 ---
+import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import AccountMenu from './AccountMenu.astro';
 ---
-<header class="mb-6 flex items-start justify-between gap-4">
-  <div>
-    <h1 class="text-2xl font-bold tracking-tight">English Practice</h1>
-    <p class="text-muted-foreground">Cuestionarios de repaso del curso de inglés en EduCourse.</p>
+<header class="sticky top-0 z-20 border-b bg-background/75 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4">
+    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="English Practice, inicio" data-home>
+      <span class="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[0_0_20px_-4px_var(--glow)]">
+        <Icon name="school" fill />
+      </span>
+      <span>English<span class="text-muted-foreground font-normal">Practice</span></span>
+    </a>
+    <div class="flex items-center gap-1">
+      <ThemeToggle />
+      <AccountMenu />
+    </div>
   </div>
-  <ThemeToggle />
 </header>
