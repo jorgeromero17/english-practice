@@ -1,0 +1,23 @@
+---
+/**
+ * Barra de sesión. El estado lo cambia src/scripts/auth-bar.ts con data-state:
+ * loading (inicial) · out (sin sesión) · in (con sesión) · off (Firebase no cargó).
+ */
+---
+<div id="auth-bar" data-state="loading" class="auth-bar mb-6">
+  <div class="card" data-size="sm">
+    <section class="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <span class="when-out text-muted-foreground">Inicia sesión para guardar tu progreso y verlo en otros dispositivos.</span>
+      <button type="button" class="when-out btn" data-variant="outline" data-size="sm" data-login>Iniciar sesión con Google</button>
+      <span class="when-in text-muted-foreground">☁️ Progreso guardado en tu cuenta · <b class="text-foreground" data-user></b></span>
+      <button type="button" class="when-in btn" data-variant="ghost" data-size="sm" data-logout>Cerrar sesión</button>
+    </section>
+  </div>
+</div>
+
+<style>
+  .auth-bar[data-state='loading'],
+  .auth-bar[data-state='off'] { display: none; }
+  .auth-bar[data-state='in'] .when-out,
+  .auth-bar[data-state='out'] .when-in { display: none; }
+</style>

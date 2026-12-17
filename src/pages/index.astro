@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import AuthBar from '../components/AuthBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { WEEKS } from '../data/weeks';
+import { BANK } from '../data/bank';
+import { validateBank } from '../data/validate';
+
+// Si el banco de preguntas tiene errores, el build falla y no se publica.
+const errors = validateBank(WEEKS, BANK);
+if (errors.length) throw new Error(`Banco de preguntas con ${errors.length} error(es):\n- ${errors.join('\n- ')}`);
+---
+<Layout title="English Practice — EduCourse">
+  <SiteHeader />
+  <AuthBar />
+  <main id="app" class="flex-1">
+    <noscript><p class="text-muted-foreground">Activa JavaScript para usar el cuestionario.</p></noscript>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<script>
+  import '../scripts/app';
+</script>
