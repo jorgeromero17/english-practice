@@ -83,6 +83,10 @@
   .site-footer{margin-top:36px;padding:16px 0 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted)}
   .site-footer a{color:var(--accent);font-weight:600;text-decoration:none}
   .site-footer a:hover{text-decoration:underline}
+  .auth{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-10px 0 20px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.88rem;color:var(--muted)}
+  .auth[hidden]{display:none}
+  .auth .btn{padding:7px 12px;font-size:.85rem}
+  .auth b{color:var(--ink)}
   .reset .link{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:underline}
   .review{margin-top:18px}
   .review h3{font-size:1rem;margin:0 0 10px}
@@ -94,6 +98,7 @@
 <div class="wrap">
   <h1>English Practice</h1>
   <p class="sub">Cuestionarios de repaso del curso de inglés en EduCourse.</p>
+  <div id="auth" class="auth" hidden></div>
   <div id="app"></div>
   <footer class="site-footer">
     <a href="https://jeromero.dev" target="_blank" rel="noopener">jeromero.dev</a>
@@ -898,8 +903,16 @@ let week=null, selected=new Set(), quiz=[], idx=0, results=[], answered=false, i
 const NEED = 3;
 const PKEY = 'english-practice-progress-v1';
 function loadProgress(){ try{ return JSON.parse(localStorage.getItem(PKEY)||'{}') || {}; }catch(e){ return {}; } }
-function saveProgress(){ try{ localStorage.setItem(PKEY, JSON.stringify(progress)); }catch(e){} }
+function saveProgress(){ try{ localStorage.setItem(PKEY, JSON.stringify(progress)); }catch(e){} if(window.cloudSave) window.cloudSave(progress); }
 let progress = loadProgress();
+// Usado por la sincronización con Firebase (script de abajo)
+window.getProgress = () => progress;
+window.setProgress = p => {
+  progress = p || {};
+  try{ localStorage.setItem(PKEY, JSON.stringify(progress)); }catch(e){}
+  if(document.querySelector('.weeks')) home();          // repinta solo si está en una pantalla de selección
+  else if(document.getElementById('go')) topics();
+};
 const pkey = (w,c) => w+':'+c;
 const topicState = (w,c) => progress[pkey(w,c)] || {streak:0, mastered:false};
 function statusHtml(w,c){
@@ -1091,6 +1104,81 @@ function summary(){
 
 try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
 home();
+</script>
+<script type="module">
+// ---------- Sesión con Google + progreso en Firestore ----------
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const fb = initializeApp({
+  apiKey: "AIzaSyA9NNllC_B2m1D9fQ_F3wTzO3mqYzexU6g",
+  authDomain: "english-practice-17.firebaseapp.com",
+  projectId: "english-practice-17",
+  storageBucket: "english-practice-17.firebasestorage.app",
+  messagingSenderId: "114123844724",
+  appId: "1:114123844724:web:eb8e62aa2d63b1ea3a3521"
+});
+const auth = getAuth(fb), db = getFirestore(fb);
+const LINK = 'english-practice-synced-uid';   // uid con el que ya se combinó el progreso de este navegador
+const box = document.getElementById('auth');
+const escH = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ref = null, unsub = null;
+
+// Combina dos progresos: dominado si lo está en cualquiera; la racha más alta.
+function merge(a, b){
+  const out = {...a};
+  for(const [k, v] of Object.entries(b||{})){
+    const x = out[k];
+    if(!x){ out[k] = v; continue; }
+    const m = {streak: Math.max(x.streak||0, v.streak||0), mastered: !!(x.mastered || v.mastered)};
+    const at = [x.masteredAt, v.masteredAt].filter(Boolean).sort()[0];
+    if(at) m.masteredAt = at;
+    out[k] = m;
+  }
+  return out;
+}
+const push = p => ref && setDoc(ref, {json: JSON.stringify(p), updatedAt: serverTimestamp()}).catch(e => console.warn('No se pudo guardar en la nube', e));
+window.cloudSave = push;
+
+function paint(user){
+  box.hidden = false;
+  if(user){
+    box.innerHTML = `<span>☁️ Progreso guardado en tu cuenta · <b>${escH(user.displayName || user.email)}</b></span><button class="link" id="logout">Cerrar sesión</button>`;
+    document.getElementById('logout').onclick = () => signOut(auth);
+  } else {
+    box.innerHTML = `<span>Inicia sesión para guardar tu progreso y verlo en otros dispositivos.</span><button class="btn ghost" id="login">Iniciar sesión con Google</button>`;
+    document.getElementById('login').onclick = async () => {
+      const provider = new GoogleAuthProvider();
+      try{ await signInWithPopup(auth, provider); }
+      catch(e){ if(e.code === 'auth/popup-blocked') signInWithRedirect(auth, provider); else console.warn(e); }
+    };
+  }
+}
+
+onAuthStateChanged(auth, user => {
+  if(unsub){ unsub(); unsub = null; }
+  ref = null;
+  paint(user);
+  if(!user){ localStorage.removeItem(LINK); return; }   // sin sesión: sigue con lo que hay en este navegador
+  ref = doc(db, 'progress', user.uid);
+  let first = true;
+  unsub = onSnapshot(ref, snap => {
+    if(snap.metadata.hasPendingWrites) return;          // eco de nuestro propio guardado
+    let remote = {};
+    try{ remote = snap.exists() ? JSON.parse(snap.data().json || '{}') : {}; }catch(e){}
+    if(first && localStorage.getItem(LINK) !== user.uid){
+      // Primera vez con esta cuenta en este navegador: junta lo local con lo de la nube
+      const merged = merge(window.getProgress(), remote);
+      window.setProgress(merged);
+      push(merged);
+      localStorage.setItem(LINK, user.uid);
+    } else {
+      window.setProgress(remote);                       // la nube manda (así un reinicio en otro dispositivo se respeta)
+    }
+    first = false;
+  }, e => console.warn('No se pudo leer el progreso', e));
+});
 </script>
 </body>
 </html>
